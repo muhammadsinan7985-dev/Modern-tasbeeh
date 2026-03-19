@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Tasbeeh</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background-color: #f0f0f0; padding-top: 50px; }
+        #count { font-size: 80px; color: #2e7d32; margin: 20px; }
+        button { font-size: 24px; padding: 20px 40px; border: none; border-radius: 10px; cursor: pointer; margin: 10px; }
+        #btn-count { background-color: #4caf50; color: white; width: 80%; }
+        #btn-reset { background-color: #f44336; color: white; }
+    </style>
+</head>
+<body>
+    <h1>ഡിജിറ്റൽ തസ്ബീഹ്</h1>
+    <div id="count" aria-live="polite">0</div>
+    <button id="btn-count" onclick="countUp()">COUNT</button><br>
+    <button id="btn-reset" onclick="resetCount()">RESET</button>
+
+    <script>
+        let counter = 0;
+        const countDisplay = document.getElementById('count');
+        function countUp() {
+            counter++;
+            countDisplay.innerText = counter;
+            speechSynthesis.speak(new SpeechSynthesisUtterance(counter));
+        }
+        function resetCount() {
+            counter = 0;
+            countDisplay.innerText = counter;
+            speechSynthesis.speak(new SpeechSynthesisUtterance("സീറോ"));
+        }
+    </script>
+</body>
+</html>
